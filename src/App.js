@@ -1,24 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
+import Routers from "./Routers";
+import AuthenticateProvider from "./Context/AuthenticateProvider";
+import { ToastContainer } from "react-toastify";
+import SkeletonLoader from "./Helpers/Loader";
 
 function App() {
+  const [loading, setLoading] = useState();
+
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 3000);
+  }, []);
+
+  
+  if (loading) {
+    return <SkeletonLoader />;
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <React.Fragment>
+      <AuthenticateProvider>
+        <Routers />
+      </AuthenticateProvider>
+      <ToastContainer theme="light" toastStyle={{ textTransform: 'capitalize' }} autoClose={2000} position="top-right" />
+    </React.Fragment>
   );
 }
 
